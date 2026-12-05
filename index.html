@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Feature Selection Dashboard</title>  
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem(
+                    "featureflow-theme-v1"
+                );
+
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.dataset.theme = savedTheme;
+                } else if (
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: light)").matches
+                ) {
+                    document.documentElement.dataset.theme = "light";
+                }
+            } catch (error) {
+                // Keep the default theme if browser storage is unavailable.
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,save,productivity,security,storage,communication,accessibility_new,automation,check_small,history_2,task_alt,database,forum,add_2,dark_mode,light_mode,done_all&display=swap" />
+</head>
+<body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>                                                                                  
+
+    <header class="page-header">
+        <a class="brand" href="#" aria-label="Feature Selection Dashboard home">
+            <span class="brand-logo" aria-hidden="true">FF</span>
+            <span class="brand-text">
+                <strong>FEATURE<span>FLOW</span></strong>
+                <small>SELECTION DASHBOARD</small>
+            </span>
+        </a>
+        <div class="header-controls">
+            <span class="status-indicator"><span></span> SYSTEM READY</span>
+            <button id="theme-toggle" class="icon-button" type="button"
+                    aria-label="Switch to light mode" title="Switch theme">
+                <span
+                    id="theme-icon"
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                >light_mode</span>
+                <span id="theme-label">Light mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <section class="intro-section">
+            <div class="section-label"><span class="section-label-line"></span> CONFIGURATION CENTER</div>
+            <h1>Build your <span>perfect setup.</span></h1>
+            <p class="intro-description">Choose the tools and capabilities that fit your workflow. Your selections stay organised, searchable, and ready to save.</p>
+            <div class="intro-statistics">
+                <span><span class="status-dot"></span> <strong id="total-feature-count">36</strong> available features</span>
+                <span class="statistics-divider" aria-hidden="true"></span>
+                <span><strong id="intro-selected-count">0</strong> selected</span>
+            </div>
+        </section>
+
+        <section class="toolbar panel" aria-label="Feature controls">
+            <div class="search-wrap">
+    			<button
+                    type="button"
+                    id="search-submit"
+                    class="search-icon-button"
+                    aria-label="Search features"
+                >
+                    <span
+                        class="search-icon material-symbols-outlined"
+                        aria-hidden="true"
+                    >search</span>
+                </button>
+
+    			<label class="visually-hidden" for="feature-search" id="feature-search-label">
+        			Search features
+    			</label>
+
+    			<input
+        			id="feature-search"
+        			type="search"
+        			placeholder="Search features..."
+        			autocomplete="off"
+					aria-labelledby="feature-search-label"
+        			aria-autocomplete="list"
+        			aria-controls="search-suggestions"
+        			aria-expanded="false"
+    			>
+
+    			<button
+        			id="clear-search"
+        			class="clear-search"
+        			type="button"
+        			aria-label="Clear search"
+        			hidden
+    			>×</button>
+
+    			<div
+        			id="search-suggestions"
+        			class="search-suggestions"
+        			role="listbox"
+        			aria-label="Search suggestions" 
+					hidden
+    			></div>
+			</div>
+
+            <div class="toolbar-actions">
+                <label class="select-all-control">
+                    <input type="checkbox" id="select-all">
+                    <span class="custom-check" aria-hidden="true"></span>
+                    <span>Select all</span>
+                </label>
+                <button id="clear-all" class="button button-quiet" type="button">Clear all</button>
+            </div>
+        </section>
+
+        <div class="dashboard-layout">
+            <section class="feature-library panel" aria-labelledby="available-heading">
+                <div class="panel-heading">
+                    <div>
+                        <div class="panel-label">LIBRARY</div>
+                        <h2 id="available-heading">Available features</h2>
+                        <p>Select any features you want to include.</p>
+                    </div>
+                    <span class="visible-count-badge"><span id="visible-feature-count">36</span> shown</span>
+                </div>
+                <div id="feature-list" class="feature-categories" aria-live="polite"></div>
+                <p id="no-search-results" class="no-results-message" hidden>
+                    <span class="no-results-icon material-symbols-outlined" aria-hidden="true">search</span>
+                    <strong>No matching features</strong>
+                    <span>Try another search term.</span>
+                </p>
+            </section>
+
+            <aside class="selected-features-panel panel" aria-labelledby="selected-heading">
+                <div class="panel-heading selected-panel-heading">
+                    <div>
+                        <div class="panel-label">YOUR SETUP</div>
+                        <h2 id="selected-heading">Selected features</h2>
+                        <p>Your current configuration.</p>
+                    </div>
+                    <span class="selected-count-badge" aria-label="Selected feature count">
+                        <strong id="selected-count">0</strong><span>/ 36</span>
+                    </span>
+                </div>
+
+                <div class="selected-tools">
+                    <label for="selected-sort">Sort selected</label>
+                    <select id="selected-sort">
+                        <option value="page">Original page order</option>
+                        <option value="alpha">Alphabetical (A–Z)</option>
+                        <option value="time">Selection time</option>
+                    </select>
+                </div>
+                <div class="selected-content-area">
+
+                    <div
+                        id="selected-feature-list"
+                        class="selected-feature-list"
+                        aria-live="polite"
+                    ></div>
+
+                    <div
+                        id="empty-selection-message"
+                        class="empty-selection-message"
+                    >
+                        <div class="empty-selection-icon-container">
+                            <button
+                                type="button"
+                                id="browse-features-button"
+                                class="browse-features-button"
+                                aria-label="Browse available features"
+                                title="Browse available features"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    aria-hidden="true"
+                                >add_2</span>
+                            </button>
+                        </div>
+
+                        <strong>Nothing selected yet</strong>
+                        <p>Choose features from the library to build your setup.</p>
+                    </div>
+                </div>
+                <div class="save-area">
+                    <div class="save-status-area">
+                        <div class="save-status-heading">
+                            <span class="material-symbols-outlined save-button-icon">save</span>
+                            <h3 id="save-status">Changes not saved</h3>
+                        </div>
+
+                        <p id="save-status-description">
+                            Save manually to keep your setup after reload.
+                        </p>
+                    </div>
+
+                    <button type="button" id="save-selections" class="button button-primary">
+                        <span class="save-button-label">Save features</span>
+                    </button>
+
+                    <div
+                        id="storage-message"
+                        class="storage-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="page-footer">
+            <span>FEATUREFLOW <span class="footer-separator">/</span> PERSONAL CONFIGURATION</span>
+            <span>YOUR CHOICES. YOUR WORKFLOW.</span>
+        </footer>
+    </main>
+    <noscript>
+        <div class="javascript-required-message">This dashboard needs JavaScript enabled to render and manage the feature list.</div>
+    </noscript>
+	<script src="script.js"></script>
+</body>
+</html>
